@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoGuide 2026: Types of Cars</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           CSS Variables & Theme Tokens
+           ========================================= */
+        :root {
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-pill: 9999px;
+            --max-width: 1280px;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #111827;
+            --bg-card: #1a2234;
+            --bg-card-hover: #212b42;
+            --bg-nav: rgba(11, 15, 25, 0.85);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-soft: rgba(59, 130, 246, 0.15);
+            --border: rgba(148, 163, 184, 0.15);
+            --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            --hero-gradient: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.2) 0%, transparent 60%);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f1f5f9;
+            --bg-nav: rgba(248, 250, 252, 0.9);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-soft: rgba(37, 99, 235, 0.1);
+            --border: rgba(15, 23, 42, 0.1);
+            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+            --hero-gradient: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.12) 0%, transparent 60%);
+        }
+
+        /* =========================================
+           Base & Reset Styles
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* =========================================
+           Navigation Bar
+           ========================================= */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-badge {
+            background: var(--accent);
+            color: #fff;
+            padding: 0.15rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.5rem 0.9rem;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        /* =========================================
+           Hero Section
+           ========================================= */
+        .hero {
+            background: var(--hero-gradient);
+            padding: 5.5rem 0 4rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 1rem;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-radius: var(--radius-pill);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.25rem, 5vw, 3.75rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            max-width: 820px;
+            margin: 0 auto 1.25rem;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-secondary);
+            max-width: 680px;
+            margin: 0 auto 2.25rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -6px rgba(59, 130, 246, 0.6);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* =========================================
+           Section Headings
+           ========================================= */
+        .section {
+            padding: 4.5rem 0;
+        }
+
+        .section-alt {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* =========================================
+           Controls: Search & Filter Bar
+           ========================================= */
+        .controls-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .search-bar-container {
+            position: relative;
+            max-width: 520px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.85rem 1rem 0.85rem 2.75rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-pill);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1.1rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover {
+            color: var(--text-primary);
+            border-color: var(--accent);
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .results-meta {
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* =========================================
+           Car Grid & Cards
+           ========================================= */
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .car-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .car-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+        }
+
+        .card-visual {
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 1rem;
+            color: #fff;
+        }
+
+        .card-visual-emoji {
+            font-size: 3.25rem;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .car-card:hover .card-visual-emoji {
+            transform: scale(1.1) translateX(4px);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 0.85rem;
+            left: 0.85rem;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(6px);
+            color: #f8fafc;
+            padding: 0.25rem 0.65rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .card-body {
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.1rem;
+            flex-grow: 1;
+        }
+
+        .card-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            padding: 0.85rem;
+            background: var(--bg-primary);
+            border-radius: var(--radius-md);
+            margin-bottom: 1.15rem;
+            font-size: 0.83rem;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .spec-label {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .spec-value {
+            color: var(--text-primary);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .btn-details {
+            width: 100%;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid transparent;
+            padding: 0.65rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-details:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 1rem;
+            background: var(--bg-card);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-lg);
+        }
+
+        .empty-state h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+        }
+
+        /* =========================================
+           Comparison Tool Section
+           ========================================= */
+        .compare-controls {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1rem;
+            align-items: center;
+            max-width: 820px;
+            margin: 0 auto 2rem;
+        }
+
+        .select-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .select-group label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .compare-select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-md);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .compare-select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .vs-badge {
+            background: var(--accent);
+            color: #fff;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+            margin-top: 1.25rem;
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .compare-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow);
+        }
+
+        .compare-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .compare-card-header h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        .compare-price {
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 0.3rem 0.75rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .compare-block {
+            margin-bottom: 1.25rem;
+        }
+
+        .compare-block h4 {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .compare-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            font-size: 0.92rem;
+        }
+
+        .compare-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .pro-icon { color: #10b981; font-weight: bold; }
+        .con-icon { color: #ef4444; font-weight: bold; }
+
+        .use-case-box {
+            background: var(--bg-primary);
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* =========================================
+           About Section
+           ========================================= */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .about-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+        }
+
+        .about-icon {
+            font-size: 1.75rem;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+        }
+
+        .about-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .about-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* =========================================
+           Modal Dialog
+           ========================================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.75);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 580px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            transform: translateY(20px) scale(0.97);
+            transition: transform 0.25s ease;
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-banner {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            font-size: 4rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.7);
+            color: #fff;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: #ef4444;
+        }
+
+        .modal-body {
+            padding: 1.75rem;
+        }
+
+        .modal-badge {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+        }
+
+        .modal-body h2 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-spec-item {
+            background: var(--bg-primary);
+            padding: 0.85rem;
+            border-radius: var(--radius-md);
+        }
+
+        .modal-spec-item span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .modal-spec-item strong {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .modal-highlights h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-highlights ul {
+            padding-left: 1.25rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        /* =========================================
+           Footer
+           ========================================= */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 2.5rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* =========================================
+           Responsive Breakpoints
+           ========================================= */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .compare-controls {
+                grid-template-columns: 1fr;
+            }
+
+            .vs-badge {
+                margin: 0 auto;
+            }
+
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-specs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#home" class="logo">
+                <span>AutoGuide</span>
+                <span class="logo-badge">2026</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#car-types">Car Types</a></li>
+                <li><a href="#compare">Compare</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark or light mode">
+                <span id="themeIcon">☀️</span>
+                <span id="themeText">Light</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="container">
+            <div class="hero-pill">✨ 2026 Automotive Buyer's Guide</div>
+            <h1>Explore Every Type of Car Defining 2026</h1>
+            <p>
+                From all-hybrid family SUVs and long-range EVs to rugged off-roaders and hypercars,
+                discover the standout vehicles shaping today's roads and compare categories side-by-side.
+            </p>
+            <div class="hero-actions">
+                <a href="#car-types" class="btn btn-primary">Browse 2026 Models</a>
+                <a href="#compare" class="btn btn-secondary">Compare Car Types</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Car Types & Filter Section -->
+    <main id="car-types" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>2026 Standout Models</h2>
+                <p>Filter by vehicle category or search by model name, powertrain, or standout feature.</p>
+            </div>
+
+            <!-- Interactive Filter & Search Controls -->
+            <div class="controls-wrapper">
+                <div class="search-bar-container">
+                    <span class="search-icon">🔍</span>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="Search models (e.g., RAV4, Tesla, Hybrid, Ferrari)..."
+                        aria-label="Search cars"
+                    >
+                </div>
+                <div id="filterBar" class="filter-bar" role="tablist" aria-label="Car categories">
+                    <!-- Filter buttons populated by JS -->
+                </div>
+            </div>
+
+            <div id="resultsMeta" class="results-meta">Showing 23 models</div>
+
+            <!-- Responsive Grid of Car Cards -->
+            <div id="carGrid" class="car-grid">
+                <!-- Car cards populated dynamically by JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Side-by-Side Comparison Tool Section -->
+    <section id="compare" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2>Category Comparison Tool</h2>
+                <p>Select two vehicle categories below to compare typical starting prices, pros, cons, and best use cases.</p>
+            </div>
+
+            <div class="compare-controls">
+                <div class="select-group">
+                    <label for="compareA">First Category</label>
+                    <select id="compareA" class="compare-select"></select>
+                </div>
+                <div class="vs-badge">VS</div>
+                <div class="select-group">
+                    <label for="compareB">Second Category</label>
+                    <select id="compareB" class="compare-select"></select>
+                </div>
+            </div>
+
+            <div id="compareResult" class="compare-grid">
+                <!-- Comparison cards rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>The 2026 Automotive Landscape</h2>
+                <p>Key trends driving vehicle design, efficiency, and performance across every segment.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <span class="about-icon">🔋</span>
+                    <h3>Hybrids Go Mainstream</h3>
+                    <p>Iconic models like the 2026 Toyota RAV4 have transitioned to all-hybrid lineups, delivering strong fuel economy without range anxiety.</p>
+                </div>
+                <div class="about-card">
+                    <span class="about-icon">⚡</span>
+                    <h3>Longer-Range EVs</h3>
+                    <p>Battery density improvements and fast-charging networks make 300+ mile EVs practical for everyday commuting and road trips.</p>
+                </div>
+                <div class="about-card">
+                    <span class="about-icon">🏔️</span>
+                    <h3>Capable & Electrified</h3>
+                    <p>Modern trucks and off-roaders now pair rugged chassis engineering with turbocharged and hybrid torque for trail and towing duties.</p>
+                </div>
+                <div class="about-card">
+                    <span class="about-icon">🏁</span>
+                    <h3>Hypercar Evolution</h3>
+                    <p>Flagship supercars like the Ferrari F80 and McLaren W1 blend hybrid electrification with extreme aerodynamics for record performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#car-types">Car Types</a>
+                <a href="#compare">Compare</a>
+                <a href="#about">About</a>
+            </div>
+            <p>&copy; 2026 AutoGuide 2026: Types of Cars. Specifications and prices are estimated for comparison purposes.</p>
+        </div>
+    </footer>
+
+    <!-- Details Modal -->
+    <div id="carModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <div id="modalBanner" class="modal-banner">
+                <span id="modalEmoji">🚗</span>
+                <button id="modalClose" class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <span id="modalBadge" class="modal-badge">Category</span>
+                <h2 id="modalTitle">Model Name</h2>
+                <p id="modalDesc" class="modal-desc">Description goes here.</p>
+                <div class="modal-specs-grid">
+                    <div class="modal-spec-item">
+                        <span>Powertrain</span>
+                        <strong id="modalPowertrain">-</strong>
+                    </div>
+                    <div class="modal-spec-item">
+                        <span>Starting Price / Spec</span>
+                        <strong id="modalPrice">-</strong>
+                    </div>
+                    <div class="modal-spec-item">
+                        <span>Drivetrain</span>
+                        <strong id="modalDrivetrain">-</strong>
+                    </div>
+                    <div class="modal-spec-item">
+                        <span>Best For</span>
+                        <strong id="modalBestFor">-</strong>
+                    </div>
+                </div>
+                <div class="modal-highlights">
+                    <h4>2026 Standout Highlights</h4>
+                    <ul id="modalHighlightsList"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================
+           Data: 2026 Standout Cars
+           ========================================= */
+        const categories = [
+            "All",
+            "Sedans",
+            "SUVs",
+            "Hybrids",
+            "Electric (EV)",
+            "Trucks",
+            "Sports & Supercars",
+            "Hatchbacks & Off-Roaders"
+        ];
+
+        const categoryStyles = {
+            "SUVs": { emoji: "🚙", gradient: "linear-gradient(135deg, #1e3a8a, #3b82f6)" },
+            "Sedans": { emoji: "🚗", gradient: "linear-gradient(135deg, #312e81, #6366f1)" },
+            "Electric (EV)": { emoji: "⚡", gradient: "linear-gradient(135deg, #065f46, #10b981)" },
+            "Hybrids": { emoji: "🔋", gradient: "linear-gradient(135deg, #0f766e, #14b8a6)" },
+            "Trucks": { emoji: "🛻", gradient: "linear-gradient(135deg, #7c2d12, #ea580c)" },
+            "Sports & Supercars": { emoji: "🏎️", gradient: "linear-gradient(135deg, #7f1d1d, #ef4444)" },
+            "Hatchbacks & Off-Roaders": { emoji: "🏔️", gradient: "linear-gradient(135deg, #3f6212, #65a30d)" }
+        };
+
+        const carsData = [
+            // SUVs
+            {
+                id: 1,
+                name: "2026 Toyota RAV4",
+                category: "SUVs",
+                description: "The redesigned compact SUV icon moves to an all-hybrid lineup for 2026, blending practicality with top-tier efficiency.",
+                powertrain: "All-Hybrid 2.5L I4",
+                priceOrSpec: "Est. $32,000+",
+                drivetrain: "FWD / Electronic AWD",
+                bestFor: "Daily family commuting",
+                highlights: [
+                    "100% hybrid lineup across all trim levels",
+                    "Standard Toyota Safety Sense suite",
+                    "Over 40 MPG combined estimated efficiency"
+                ]
+            },
+            {
+                id: 2,
+                name: "2026 Hyundai Palisade Hybrid",
+                category: "SUVs",
+                description: "Spacious three-row flagship SUV now offering an efficient hybrid option alongside its upscale interior.",
+                powertrain: "Turbo Hybrid I4",
+                priceOrSpec: "Est. $41,500+",
+                drivetrain: "FWD / HTRAC AWD",
+                bestFor: "Large families & road trips",
+                highlights: [
+                    "Three rows of generous adult-friendly seating",
+                    "Dual curved panoramic infotainment displays",
+                    "Improved fuel economy over V6 predecessor"
+                ]
+            },
+            {
+                id: 3,
+                name: "2026 Kia Telluride",
+                category: "SUVs",
+                description: "Award-winning midsize three-row SUV known for bold styling, premium cabin materials, and high value.",
+                powertrain: "V6 / Hybrid Option",
+                priceOrSpec: "Est. $37,500+",
+                drivetrain: "FWD / AWD",
+                bestFor: "Value-focused family comfort",
+                highlights: [
+                    "Class-leading cargo and passenger space",
+                    "Rugged X-Pro trim for light trail adventures",
+                    "Comprehensive warranty coverage"
+                ]
+            },
+            {
+                id: 4,
+                name: "2026 Mazda CX-50",
+                category: "SUVs",
+                description: "Athletic compact crossover engineered for engaging driving dynamics and outdoor-ready versatility.",
+                powertrain: "2.5L I4 / Turbo / Hybrid",
+                priceOrSpec: "Est. $31,000+",
+                drivetrain: "Standard i-Activ AWD",
+                bestFor: "Driving enthusiasts who camp",
+                highlights: [
+                    "Standard all-wheel drive on every trim",
+                    "Upscale, driver-focused interior craftsmanship",
+                    "Available panoramic moonroof & roof rails"
+                ]
+            },
+            // Sedans
+            {
+                id: 5,
+                name: "2026 Honda Civic Hybrid",
+                category: "Sedans",
+                description: "Sharp handling meets remarkable fuel economy in one of the most well-rounded compact sedans available.",
+                powertrain: "2.0L Two-Motor Hybrid",
+                priceOrSpec: "Est. $29,000+",
+                drivetrain: "FWD",
+                bestFor: "Commuters & first-time buyers",
+                highlights: [
+                    "200 hp responsive hybrid acceleration",
+                    "Up to 50 MPG city estimated rating",
+                    "Refined cabin with clean minimalist controls"
+                ]
+            },
+            {
+                id: 6,
+                name: "2026 Honda Accord Hybrid",
+                category: "Sedans",
+                description: "Midsize sedan benchmark featuring generous rear legroom, sleek styling, and smooth hybrid performance.",
+                powertrain: "2.0L Two-Motor Hybrid",
+                priceOrSpec: "Est. $33,500+",
+                drivetrain: "FWD",
+                bestFor: "Long-distance highway cruising",
+                highlights: [
+                    "Available 12.3-inch touchscreen with Google built-in",
+                    "Quiet, composed ride quality",
+                    "Expansive 40.8 inches of rear legroom"
+                ]
+            },
+            {
+                id: 7,
+                name: "2026 Hyundai Elantra Hybrid",
+                category: "Sedans",
+                description: "Budget-friendly compact sedan packed with modern tech, striking angular design, and exceptional MPG.",
+                powertrain: "1.6L Hybrid I4",
+                priceOrSpec: "Est. $26,000+",
+                drivetrain: "FWD (6-speed DCT)",
+                bestFor: "Maximum efficiency on a budget",
+                highlights: [
+                    "Over 50 MPG combined efficiency",
+                    "Dual-clutch transmission for natural feel",
+                    "Loaded with standard active safety tech"
+                ]
+            },
+            // Electric (EV)
+            {
+                id: 8,
+                name: "2026 Tesla Model 3",
+                category: "Electric (EV)",
+                description: "Sleek, software-driven electric sedan offering seamless Supercharger access and impressive range.",
+                powertrain: "All-Electric Single/Dual Motor",
+                priceOrSpec: "338-mile range est.",
+                drivetrain: "RWD / Dual-Motor AWD",
+                bestFor: "Tech-savvy daily EV drivers",
+                highlights: [
+                    "Estimated 338 miles of range on Long Range trim",
+                    "Minimalist interior with rear passenger screen",
+                    "Seamless access to Tesla Supercharger network"
+                ]
+            },
+            {
+                id: 9,
+                name: "2026 Hyundai Ioniq 5",
+                category: "Electric (EV)",
+                description: "Retro-futuristic electric crossover celebrated for its ultra-fast 800V charging and spacious flat-floor cabin.",
+                powertrain: "All-Electric EV",
+                priceOrSpec: "Est. $43,000+",
+                drivetrain: "RWD / AWD",
+                bestFor: "Fast charging & style",
+                highlights: [
+                    "10% to 80% DC fast charge in ~18 minutes",
+                    "Native NACS charging port compatibility",
+                    "Vehicle-to-Load (V2L) power outlet capability"
+                ]
+            },
+            {
+                id: 10,
+                name: "2026 Tesla Model Y",
+                category: "Electric (EV)",
+                description: "The world's best-selling electric crossover combining generous cargo space, safety, and brisk acceleration.",
+                powertrain: "All-Electric Single/Dual Motor",
+                priceOrSpec: "Est. $44,500+",
+                drivetrain: "RWD / Dual-Motor AWD",
+                bestFor: "All-around electric family utility",
+                highlights: [
+                    "Over 76 cu. ft. of maximum cargo space",
+                    "Frequent over-the-air software updates",
+                    "Expansive glass roof for airy cabin feel"
+                ]
+            },
+            // Hybrids & PHEVs
+            {
+                id: 11,
+                name: "2026 Toyota Grand Highlander Hybrid",
+                category: "Hybrids",
+                description: "Extra-spacious three-row SUV offering full adult comfort in the third row with impressive hybrid MPG.",
+                powertrain: "2.5L Hybrid / Hybrid MAX",
+                priceOrSpec: "Est. $45,000+",
+                drivetrain: "FWD / AWD",
+                bestFor: "Growing families needing cargo room",
+                highlights: [
+                    "362 hp available with Hybrid MAX powertrain",
+                    "Fits carry-on luggage behind the third row",
+                    "Up to 36 MPG combined on standard hybrid"
+                ]
+            },
+            {
+                id: 12,
+                name: "2026 Mazda CX-90 Plug-In Hybrid",
+                category: "Hybrids",
+                description: "Near-luxury three-row SUV pairing short-range electric commuting with gas-powered road trip freedom.",
+                powertrain: "2.5L PHEV (323 hp)",
+                priceOrSpec: "Est. $50,000+",
+                drivetrain: "Standard AWD",
+                bestFor: "Upscale zero-emission local trips",
+                highlights: [
+                    "All-electric mode for daily errands",
+                    "Premium Japanese-inspired interior finishes",
+                    "323 horsepower combined output"
+                ]
+            },
+            {
+                id: 13,
+                name: "2026 Toyota RAV4 Plug-In Hybrid",
+                category: "Hybrids",
+                description: "High-output plug-in hybrid crossover delivering both brisk acceleration and generous EV-only range.",
+                powertrain: "2.5L PHEV (302+ hp)",
+                priceOrSpec: "Est. $44,500+",
+                drivetrain: "Electronic AWD",
+                bestFor: "Best of EV and hybrid worlds",
+                highlights: [
+                    "42+ miles of estimated all-electric range",
+                    "Sub-6-second 0–60 mph acceleration",
+                    "600+ miles combined total driving range"
+                ]
+            },
+            // Trucks
+            {
+                id: 14,
+                name: "2026 Ford Maverick",
+                category: "Trucks",
+                description: "Compact, affordable pickup proving you don't need a massive truck for great utility and hybrid economy.",
+                powertrain: "2.5L Hybrid / 2.0L Turbo",
+                priceOrSpec: "Est. $26,500+",
+                drivetrain: "FWD / AWD",
+                bestFor: "Urban utility & DIYers",
+                highlights: [
+                    "Easy to park with a city-friendly footprint",
+                    "Available AWD paired with the hybrid engine",
+                    "Clever FLEXBED storage solutions"
+                ]
+            },
+            {
+                id: 15,
+                name: "2026 Toyota Tacoma Hybrid",
+                category: "Trucks",
+                description: "Midsize off-road legend supercharged by the i-FORCE MAX hybrid system for massive low-end torque.",
+                powertrain: "i-FORCE MAX Turbo Hybrid",
+                priceOrSpec: "326 hp / 465 lb-ft",
+                drivetrain: "4WD",
+                bestFor: "Off-road trails & weekend towing",
+                highlights: [
+                    "465 lb-ft of instant hybrid torque",
+                    "Available TRD Pro & Trailhunter trims",
+                    "Coil-spring rear suspension for improved ride"
+                ]
+            },
+            {
+                id: 16,
+                name: "2026 Ford F-150",
+                category: "Trucks",
+                description: "America's full-size workhorse offering immense towing power, hybrid generators, and mobile office tech.",
+                powertrain: "EcoBoost / V8 / PowerBoost Hybrid",
+                priceOrSpec: "Est. $38,000+",
+                drivetrain: "RWD / 4WD",
+                bestFor: "Heavy towing & job sites",
+                highlights: [
+                    "Available Pro Power Onboard generator",
+                    "Class-leading towing and payload ratings",
+                    "Fold-flat interior work surface"
+                ]
+            },
+            // Sports & Supercars
+            {
+                id: 17,
+                name: "2026 Aston Martin Vantage S",
+                category: "Sports & Supercars",
+                description: "Sharpened British grand tourer delivering ferocious twin-turbo V8 drama and sculpted road presence.",
+                powertrain: "Twin-Turbo 4.0L V8",
+                priceOrSpec: "Est. $210,000+",
+                drivetrain: "RWD",
+                bestFor: "Exotic front-engine grand touring",
+                highlights: [
+                    "Track-tuned suspension & aero enhancements",
+                    "Hand-crafted leather and Alcantara cockpit",
+                    "Exhaustive dynamic balance and sound"
+                ]
+            },
+            {
+                id: 18,
+                name: "2026 Porsche 911 Turbo S",
+                category: "Sports & Supercars",
+                description: "The benchmark everyday supercar blending blistering acceleration with year-round usability.",
+                powertrain: "Twin-Turbo Flat-6 Hybrid",
+                priceOrSpec: "Est. $235,000+",
+                drivetrain: "AWD",
+                bestFor: "Daily-drivable track dominance",
+                highlights: [
+                    "Electrified T-Hybrid inspired turbo response",
+                    "Sub-2.5 second 0–60 mph capability",
+                    "Precision rear-axle steering"
+                ]
+            },
+            {
+                id: 19,
+                name: "2026 Ferrari F80",
+                category: "Sports & Supercars",
+                description: "Maranello's next-generation hybrid hypercar channeling Le Mans endurance engineering to the street.",
+                powertrain: "Hybrid Twin-Turbo V6",
+                priceOrSpec: "1,184 hp (Est. $3.9M)",
+                drivetrain: "AWD (e-4WD)",
+                bestFor: "Collectors & hypercar icons",
+                highlights: [
+                    "Over 1,180 combined horsepower",
+                    "Active aerodynamics generating extreme downforce",
+                    "Ultra-limited production halo model"
+                ]
+            },
+            {
+                id: 20,
+                name: "2026 McLaren W1",
+                category: "Sports & Supercars",
+                description: "Successor to the legendary F1 and P1, built around a lightweight carbon chassis and high-revving V8 hybrid.",
+                powertrain: "Hybrid Twin-Turbo 4.0L V8",
+                priceOrSpec: "1,258 hp (Est. $2.1M)",
+                drivetrain: "RWD",
+                bestFor: "Pure aerodynamic track performance",
+                highlights: [
+                    "Active Long Tail rear wing technology",
+                    "Incredible power-to-weight ratio",
+                    "Anhedral doors & F1-inspired cockpit"
+                ]
+            },
+            // Hatchbacks & Off-Roaders
+            {
+                id: 21,
+                name: "2026 Honda Civic Type R",
+                category: "Hatchbacks & Off-Roaders",
+                description: "Front-wheel-drive performance hatchback offering surgical manual-shift thrills and five-door utility.",
+                powertrain: "2.0L Turbo I4 (315 hp)",
+                priceOrSpec: "Est. $46,000+",
+                drivetrain: "FWD (6-Speed Manual)",
+                bestFor: "Enthusiast track days & errands",
+                highlights: [
+                    "Crisp 6-speed manual with rev-matching",
+                    "Brembo brakes & bolstered red sport seats",
+                    "Practical hatchback cargo area"
+                ]
+            },
+            {
+                id: 22,
+                name: "2026 Toyota Land Cruiser",
+                category: "Hatchbacks & Off-Roaders",
+                description: "Heritage-inspired off-road SUV pairing classic boxy toughness with a modern turbocharged hybrid powertrain.",
+                powertrain: "i-FORCE MAX Turbo Hybrid",
+                priceOrSpec: "Est. $56,500+",
+                drivetrain: "Full-Time 4WD",
+                bestFor: "Overlanding & rugged reliability",
+                highlights: [
+                    "Standard locking center and rear differentials",
+                    "326 hp / 465 lb-ft off-road torque",
+                    "Multi-Terrain Monitor camera system"
+                ]
+            },
+            {
+                id: 23,
+                name: "2026 Defender OCTA",
+                category: "Hatchbacks & Off-Roaders",
+                description: "The toughest, fastest, and most capable Defender ever built, powered by a twin-turbo V8.",
+                powertrain: "4.4L Twin-Turbo V8 Mild Hybrid",
+                priceOrSpec: "626 hp (Est. $152,000+)",
+                drivetrain: "AWD",
+                bestFor: "Extreme desert & luxury off-roading",
+                highlights: [
+                    "6D Dynamics hydraulically linked suspension",
+                    "Dedicated OCTA high-speed off-road mode",
+                    "Increased ground clearance and wider stance"
+                ]
+            }
+        ];
+
+        /* =========================================
+           Data: Category Comparison Details
+           ========================================= */
+        const categoryComparisonData = {
+            "SUVs": {
+                priceRange: "$30,000 – $55,000",
+                pros: [
+                    "High driving position and great visibility",
+                    "Generous passenger and cargo flexibility",
+                    "Widely available all-wheel drive and hybrid trims"
+                ],
+                cons: [
+                    "Slightly lower MPG than comparable sedans",
+                    "Heavier handling feel in tight corners"
+                ],
+                bestUseCase: "Families, commuters, and travelers wanting a single versatile vehicle for all weather and cargo needs."
+            },
+            "Sedans": {
+                priceRange: "$25,000 – $45,000",
+                pros: [
+                    "Outstanding fuel economy (often 45–50+ MPG hybrid)",
+                    "Lower purchase price and insurance costs",
+                    "Lower center of gravity for nimble handling"
+                ],
+                cons: [
+                    "Less vertical cargo space for bulky items",
+                    "Lower step-in height than crossovers"
+                ],
+                bestUseCase: "Solo commuters and small families prioritizing efficiency, comfort, and value."
+            },
+            "Electric (EV)": {
+                priceRange: "$35,000 – $65,000+",
+                pros: [
+                    "Zero tailpipe emissions and instant torque",
+                    "Very low maintenance and home charging costs",
+                    "Cutting-edge software and quiet cabins"
+                ],
+                cons: [
+                    "Long road trips require charging stop planning",
+                    "Range can dip in very cold weather"
+                ],
+                bestUseCase: "Drivers with home or workplace charging who want low running costs and smooth electric performance."
+            },
+            "Hybrids": {
+                priceRange: "$32,000 – $58,000",
+                pros: [
+                    "Eliminates EV range anxiety with gas backup",
+                    "PHEVs offer zero-emission local commuting",
+                    "Strong combined total driving range (500–600+ mi)"
+                ],
+                cons: [
+                    "Higher upfront price than standard gas models",
+                    "Dual powertrain adds slight complexity"
+                ],
+                bestUseCase: "Drivers seeking maximum fuel savings without relying solely on public EV charging."
+            },
+            "Trucks": {
+                priceRange: "$26,500 – $75,000+",
+                pros: [
+                    "Unmatched towing, hauling, and bed utility",
+                    "High ground clearance for job sites or trails",
+                    "Strong resale value across segments"
+                ],
+                cons: [
+                    "Full-size models can be bulky to park in cities",
+                    "Fuel costs rise significantly when towing"
+                ],
+                bestUseCase: "Tradespeople, homeowners, campers, and anyone regularly towing trailers or hauling gear."
+            },
+            "Sports & Supercars": {
+                priceRange: "$60,000 – $3,000,000+",
+                pros: [
+                    "Exhilarating acceleration and cornering grip",
+                    "Exotic styling and bespoke craftsmanship",
+                    "Advanced hybrid and aerodynamic engineering"
+                ],
+                cons: [
+                    "Limited passenger and luggage capacity",
+                    "High purchase, tire, and insurance costs"
+                ],
+                bestUseCase: "Driving enthusiasts and collectors seeking peak performance and weekend thrills."
+            },
+            "Hatchbacks & Off-Roaders": {
+                priceRange: "$30,000 – $155,000+",
+                pros: [
+                    "Hatchbacks offer big utility in a compact footprint",
+                    "Off-roaders conquer mud, rocks, and snow effortlessly",
+                    "Distinctive, enthusiast-focused character"
+                ],
+                cons: [
+                    "Off-roaders have firmer rides and wind noise",
+                    "Performance hatches often require premium fuel"
+                ],
+                bestUseCase: "Adventurers tackling unpaved trails or enthusiasts wanting practical everyday excitement."
+            }
+        };
+
+        /* =========================================
+           State & DOM References
+           ========================================= */
+        let activeCategory = "All";
+        let searchQuery = "";
+
+        const themeToggle = document.getElementById("themeToggle");
+        const themeIcon = document.getElementById("themeIcon");
+        const themeText = document.getElementById("themeText");
+        const filterBar = document.getElementById("filterBar");
+        const searchInput = document.getElementById("searchInput");
+        const carGrid = document.getElementById("carGrid");
+        const resultsMeta = document.getElementById("resultsMeta");
+
+        const compareA = document.getElementById("compareA");
+        const compareB = document.getElementById("compareB");
+        const compareResult = document.getElementById("compareResult");
+
+        const carModal = document.getElementById("carModal");
+        const modalClose = document.getElementById("modalClose");
+        const modalBanner = document.getElementById("modalBanner");
+        const modalEmoji = document.getElementById("modalEmoji");
+        const modalBadge = document.getElementById("modalBadge");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalDesc = document.getElementById("modalDesc");
+        const modalPowertrain = document.getElementById("modalPowertrain");
+        const modalPrice = document.getElementById("modalPrice");
+        const modalDrivetrain = document.getElementById("modalDrivetrain");
+        const modalBestFor = document.getElementById("modalBestFor");
+        const modalHighlightsList = document.getElementById("modalHighlightsList");
+
+        /* =========================================
+           Theme Toggle Logic
+           ========================================= */
+        function applyTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            localStorage.setItem("autoguide-theme", theme);
+            if (theme === "light") {
+                themeIcon.textContent = "🌙";
+                themeText.textContent = "Dark";
+            } else {
+                themeIcon.textContent = "☀️";
+                themeText.textContent = "Light";
+            }
+        }
+
+        const savedTheme = localStorage.getItem("autoguide-theme") || "dark";
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener("click", () => {
+            const current = document.documentElement.getAttribute("data-theme");
+            applyTheme(current === "dark" ? "light" : "dark");
+        });
+
+        /* =========================================
+           Filter Bar & Car Rendering
+           ========================================= */
+        function renderFilterButtons() {
+            filterBar.innerHTML = "";
+            categories.forEach(cat => {
+                const btn = document.createElement("button");
+                btn.className = `filter-btn ${cat === activeCategory ? "active" : ""}`;
+                btn.textContent = cat;
+                btn.setAttribute("role", "tab");
+                btn.setAttribute("aria-selected", cat === activeCategory);
+                btn.addEventListener("click", () => {
+                    activeCategory = cat;
+                    document.querySelectorAll(".filter-btn").forEach(b => {
+                        b.classList.remove("active");
+                        b.setAttribute("aria-selected", "false");
+                    });
+                    btn.classList.add("active");
+                    btn.setAttribute("aria-selected", "true");
+                    renderCars();
+                });
+                filterBar.appendChild(btn);
+            });
+        }
+
+        function renderCars() {
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = carsData.filter(car => {
+                const matchesCategory = activeCategory === "All" || car.category === activeCategory;
+                const matchesSearch =
+                    !q ||
+                    car.name.toLowerCase().includes(q) ||
+                    car.category.toLowerCase().includes(q) ||
+                    car.powertrain.toLowerCase().includes(q) ||
+                    car.description.toLowerCase().includes(q);
+                return matchesCategory && matchesSearch;
+            });
+
+            resultsMeta.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "model" : "models"}${activeCategory !== "All" ? ` in ${activeCategory}` : ""}`;
+
+            if (filtered.length === 0) {
+                carGrid.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No matching cars found</h3>
+                        <p>Try clearing your search term or switching to another category.</p>
+                        <button class="btn btn-primary" onclick="resetFilters()">Reset Filters</button>
+                    </div>
+                `;
+                return;
+            }
+
+            carGrid.innerHTML = filtered.map(car => {
+                const style = categoryStyles[car.category] || { emoji: "🚗", gradient: "linear-gradient(135deg, #334155, #64748b)" };
+                return `
+                    <article class="car-card">
+                        <div class="card-visual" style="background: ${style.gradient};">
+                            <span class="card-badge">${car.category}</span>
+                            <span class="card-visual-emoji">${style.emoji}</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">${car.name}</h3>
+                            <p class="card-desc">${car.description}</p>
+                            <div class="card-specs">
+                                <div class="spec-row">
+                                    <span class="spec-label">Powertrain</span>
+                                    <span class="spec-value">${car.powertrain}</span>
+                                </div>
+                                <div class="spec-row">
+                                    <span class="spec-label">Price / Spec</span>
+                                    <span class="spec-value">${car.priceOrSpec}</span>
+                                </div>
+                            </div>
+                            <button class="btn-details" onclick="openModal(${car.id})">View Details</button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function resetFilters() {
+            activeCategory = "All";
+            searchQuery = "";
+            searchInput.value = "";
+            renderFilterButtons();
+            renderCars();
+        }
+
+        searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderCars();
+        });
+
+        /* =========================================
+           Modal Logic
+           ========================================= */
+        function openModal(carId) {
+            const car = carsData.find(c => c.id === carId);
+            if (!car) return;
+
+            const style = categoryStyles[car.category] || { emoji: "🚗", gradient: "linear-gradient(135deg, #334155, #64748b)" };
+            modalBanner.style.background = style.gradient;
+            modalEmoji.textContent = style.emoji;
+            modalBadge.textContent = car.category;
+            modalTitle.textContent = car.name;
+            modalDesc.textContent = car.description;
+            modalPowertrain.textContent = car.powertrain;
+            modalPrice.textContent = car.priceOrSpec;
+            modalDrivetrain.textContent = car.drivetrain;
+            modalBestFor.textContent = car.bestFor;
+            modalHighlightsList.innerHTML = car.highlights.map(item => `<li>${item}</li>`).join("");
+
+            carModal.classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            carModal.classList.remove("open");
+            document.body.style.overflow = "";
+        }
+
+        modalClose.addEventListener("click", closeModal);
+        carModal.addEventListener("click", (e) => {
+            if (e.target === carModal) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && carModal.classList.contains("open")) {
+                closeModal();
+            }
+        });
+
+        /* =========================================
+           Comparison Tool Logic
+           ========================================= */
+        function initComparisonTool() {
+            const compareCategories = Object.keys(categoryComparisonData);
+            const optionsHtml = compareCategories.map(cat => `<option value="${cat}">${cat}</option>`).join("");
+            compareA.innerHTML = optionsHtml;
+            compareB.innerHTML = optionsHtml;
+
+            compareA.value = "SUVs";
+            compareB.value = "Electric (EV)";
+
+            compareA.addEventListener("change", renderComparison);
+            compareB.addEventListener("change", renderComparison);
+
+            renderComparison();
+        }
+
+        function buildCompareCard(categoryName) {
+            const data = categoryComparisonData[categoryName];
+            return `
+                <div class="compare-card">
+                    <div class="compare-card-header">
+                        <h3>${categoryName}</h3>
+                        <span class="compare-price">${data.priceRange}</span>
+                    </div>
+                    <div class="compare-block">
+                        <h4>Key Pros</h4>
+                        <ul class="compare-list">
+                            ${data.pros.map(p => `<li><span class="pro-icon">✓</span><span>${p}</span></li>`).join("")}
+                        </ul>
+                    </div>
+                    <div class="compare-block">
+                        <h4>Key Cons</h4>
+                        <ul class="compare-list">
+                            ${data.cons.map(c => `<li><span class="con-icon">✕</span><span>${c}</span></li>`).join("")}
+                        </ul>
+                    </div>
+                    <div class="compare-block" style="margin-bottom: 0;">
+                        <h4>Best Use Case</h4>
+                        <div class="use-case-box">${data.bestUseCase}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderComparison() {
+            compareResult.innerHTML = buildCompareCard(compareA.value) + buildCompareCard(compareB.value);
+        }
+
+        /* =========================================
+           Initialize App
+           ========================================= */
+        renderFilterButtons();
+        renderCars();
+        initComparisonTool();
+    </script>
+</body>
+</html>
